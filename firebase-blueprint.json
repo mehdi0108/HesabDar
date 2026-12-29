@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A personal income or expense ledger entry belonging to an authenticated user.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["INCOME", "EXPENSE"],
+          "description": "Transaction direction: INCOME or EXPENSE."
+        },
+        "amount": {
+          "type": "integer",
+          "description": "Positive monetary amount in selected currency unit (e.g. Toman)."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short description of the income or expense (1-100 chars)."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "FOOD",
+            "TRANSPORT",
+            "SHOPPING",
+            "BILLS",
+            "HOUSING",
+            "HEALTH",
+            "ENTERTAINMENT",
+            "EDUCATION",
+            "OTHER_EXPENSE",
+            "SALARY",
+            "BUSINESS",
+            "INVESTMENT",
+            "GIFT",
+            "OTHER_INCOME"
+          ],
+          "description": "Category identifier matching TransactionCategory enum name."
+        },
+        "dateMillis": {
+          "type": "integer",
+          "description": "UTC epoch milliseconds for the transaction date."
+        },
+        "jalaliYear": {
+          "type": "integer",
+          "description": "Solar Hijri (Jalali) year."
+        },
+        "jalaliMonth": {
+          "type": "integer",
+          "description": "Solar Hijri (Jalali) month (1..12)."
+        },
+        "jalaliDay": {
+          "type": "integer",
+          "description": "Solar Hijri (Jalali) day (1..31)."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note (max 300 chars). Omitted when empty."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on create and update."
+        }
+      },
+      "required": [
+        "type",
+        "amount",
+        "title",
+        "category",
+        "dateMillis",
+        "jalaliYear",
+        "jalaliMonth",
+        "jalaliDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user monthly budget target and display currency preference.",
+      "type": "object",
+      "properties": {
+        "monthlyBudget": {
+          "type": "integer",
+          "description": "Monthly expense budget target (0 means unset)."
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["تومان", "ریال"],
+          "description": "Display currency label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update."
+        }
+      },
+      "required": ["monthlyBudget", "currency", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Authenticated user's income and expense transactions."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Authenticated user's accounting settings document (settingId = 'preferences')."
+    }
+  }
+}
