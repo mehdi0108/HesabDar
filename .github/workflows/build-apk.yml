@@ -22,7 +22,7 @@ jobs:
           java-version: "21"
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4a
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -82,3 +82,4 @@ jobs:
           name: Hesabdar-release-apk
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+ 
